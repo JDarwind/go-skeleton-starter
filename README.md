@@ -52,12 +52,16 @@ https://pkg.go.dev/golang.org/x/tools/cmd/gonew
 # Please note
 The core logic (configuration, HTTP helpers, database drivers) lives in [go-framework](https://github.com/JDarwind/go-framework), documented there. This repository only holds an example application:
 
-- `project/`: project and application configuration, passed to the framework with `project.Options()`.
+- `project/`: project and application configuration, a single `project.Config()` that overrides server settings and adds custom values.
+- `features/`: which framework features are on. Only on/off; settings stay in `project/`.
 - `internals/`: example routes, request and logging middleware.
 - `cmd/api`, `cmd/cli`: entry points.
 
 ```go
-configurations := config.NewConfigManager(project.Options()).GetConfig()
+configurations := config.NewConfigManager(&config.ConfigOptions{Config: project.Config}).GetConfig()
 mux := server.InitMuxWithRoutes(routes.NewRouter())
 log.Fatal(http.ListenAndServe(":"+configurations.ProjectConfig.Server.Port, mux))
 ```
+
+# Database
+The database is off by default. To use it set `feature.Database: true` in `features/features.go` and fill the `DB_*` variables in `.env` (see `.env.example`). To use MySQL, replace `postgres.FromEnv` with `mysql.FromEnv` in `project/project.go`.
