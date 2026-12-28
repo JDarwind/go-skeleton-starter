@@ -7,6 +7,9 @@ This repository contains opinionated code intended to speed up the bootstrapping
 
 Before using any part of this code in production, make sure you fully understand which components are required and whether they fit your project’s requirements.
 
+# Versioning
+Every push to `master` creates the next patch tag. To raise minor or major, tag by hand in the same push (`git tag v1.1.0 && git push origin master v1.1.0`); numbering continues from there.
+
 # Using this repository as template
 
 To use this repository, you need to have the gonew tool installed.

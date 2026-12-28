@@ -1,0 +1,24 @@
+name: tag
+on:
+  push:
+    branches: [master]
+# Writes use the job's temporary GITHUB_TOKEN, limited to this repository.
+permissions:
+  contents: write
+concurrency:
+  group: tag
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # Only pushes a git tag: no go commands, nothing sent to Go registries.
+      - run: |
+          semver='^v?[0-9]+\.[0-9]+\.[0-9]+$'
+          if git tag --points-at HEAD | grep -qE "$semver"; then exit 0; fi
+          last=$(git tag -l | grep -E "$semver" | sed 's/^v//' | sort -V | tail -1)
+          if [ -z "$last" ]; then next=v0.0.1; else next="v${last%.*}.$((${last##*.}+1))"; fi
+          git tag "$next"
+          git push origin "$next"
