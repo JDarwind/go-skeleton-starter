@@ -1,5 +1,8 @@
 FROM golang:1.25-alpine AS build
 WORKDIR /src
+# Fetch the framework straight from GitHub, not through the public Go proxy.
+ENV GOPRIVATE=github.com/JDarwind/*
+RUN apk add --no-cache git
 
 COPY go.mod go.sum ./
 
