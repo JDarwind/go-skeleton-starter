@@ -1,32 +1,26 @@
 package project
 
 import (
-	"github.com/JDarwind/go-skeleton-starter/pkg/types"
-	"os"
+	"github.com/JDarwind/go-framework/config"
+	"github.com/JDarwind/go-framework/database"
+	"github.com/JDarwind/go-framework/database_drivers/postgres"
+	"github.com/JDarwind/go-framework/types"
 )
 
-func getEnv(name string, defaultValue string) string {
-	env := os.Getenv(name)
-
-	if env != "" {
-		return env
-	}
-
-	return defaultValue
-}
-
-func InitProject() *types.ProjectConfig {
-	return &types.ProjectConfig{
-		Server: types.Server{
-			Prefix: "/",
-			Port:   getEnv("APP_PORT", "8081"),
+// Config overrides the framework's server settings and adds the application's own values.
+// It is called after .env is loaded; server fields left empty keep the framework defaults.
+func Config() *types.Config {
+	return &types.Config{
+		ProjectConfig: &types.ProjectConfig{
+			Server: types.Server{
+				Port:   config.GetEnv("APP_PORT", "8081"),
+				Prefix: "/",
+			},
 		},
+		// Connected only when feature.Database is on (see features/).
+		Databases: map[string]database.Connector{
+			"default": postgres.FromEnv,
+		},
+		ApplicationConfigs: nil, // your custom values, e.g. a struct of your own
 	}
-}
-//Default No operation on application config, you cna overrid it here for global configuation
-func InitApplicationConfig(applicationConfig any) any{
-	if applicationConfig != nil{
-		return applicationConfig
-	}
-	return nil
 }
