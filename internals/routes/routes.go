@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"net/http"
 
+	"github.com/JDarwind/go-framework/network/httpkit"
 	"github.com/JDarwind/go-skeleton-starter/internals/middlewares"
 	"github.com/JDarwind/go-skeleton-starter/internals/requests"
-	"github.com/JDarwind/go-skeleton-starter/pkg/network/httpkit"
 )
 
 func helloWorld(w http.ResponseWriter, r *http.Request) {

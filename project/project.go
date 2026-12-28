@@ -1,7 +1,8 @@
 package project
 
 import (
-	"github.com/JDarwind/go-skeleton-starter/pkg/types"
+	"github.com/JDarwind/go-framework/config"
+	"github.com/JDarwind/go-framework/types"
 	"os"
 )
 
@@ -23,10 +24,19 @@ func InitProject() *types.ProjectConfig {
 		},
 	}
 }
-//Default No operation on application config, you cna overrid it here for global configuation
-func InitApplicationConfig(applicationConfig any) any{
-	if applicationConfig != nil{
+
+// Default No operation on application config, you cna overrid it here for global configuation
+func InitApplicationConfig(applicationConfig any) any {
+	if applicationConfig != nil {
 		return applicationConfig
 	}
 	return nil
+}
+
+// Options plugs the application configuration into the framework.
+func Options() *config.ConfigOptions {
+	return &config.ConfigOptions{
+		ProjectConfig:     InitProject,
+		ApplicationConfig: InitApplicationConfig,
+	}
 }
