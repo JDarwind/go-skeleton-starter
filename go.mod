@@ -3,7 +3,7 @@ module github.com/JDarwind/go-skeleton-starter
 go 1.24.0
 
 require (
-	github.com/JDarwind/go-framework v0.0.3
+	github.com/JDarwind/go-framework v0.0.4
 	github.com/spf13/cobra v1.10.2
 )
 

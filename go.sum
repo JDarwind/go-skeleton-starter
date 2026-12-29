@@ -1,5 +1,5 @@
-github.com/JDarwind/go-framework v0.0.3 h1:aP5T8GlNbNjKg8tKBtViMH3o4OhScPftqmrf/dzUiZ4=
-github.com/JDarwind/go-framework v0.0.3/go.mod h1:zqP2VK0A81AxlonLWWvSkPFrc4xL3d8P0+nJiBwcnmM=
+github.com/JDarwind/go-framework v0.0.4 h1:DKZO+y1zfYjFat6aNZIRahEUZwGKGw1fwj4iZet3IuY=
+github.com/JDarwind/go-framework v0.0.4/go.mod h1:zqP2VK0A81AxlonLWWvSkPFrc4xL3d8P0+nJiBwcnmM=
 github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=

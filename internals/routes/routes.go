@@ -11,9 +11,7 @@ import (
 func helloWorld(w http.ResponseWriter, r *http.Request) {
 	data, problem := httpkit.ValidateRequest(r, &requests.HelloRequest{})
 	if problem != nil {
-		httpkit.NewResponse(w, r).
-			Status(http.StatusUnprocessableEntity).
-			Error(problem)
+		httpkit.NewResponse(w, r).Error(problem)
 		return
 	}
 
