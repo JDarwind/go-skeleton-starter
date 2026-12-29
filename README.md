@@ -57,7 +57,7 @@ The core logic (configuration, HTTP helpers, database drivers) lives in [go-fram
 
 - `project/`: project and application configuration, a single `project.Config()` that overrides server settings and adds custom values.
 - `features/`: which framework features are on. Only on/off; settings stay in `project/`.
-- `internals/`: example routes, request and logging middleware.
+- `internals/`: example routes and request. Structure and conventions are in `AGENTS.md`.
 - `cmd/api`, `cmd/cli`: entry points.
 
 ```go
@@ -65,6 +65,9 @@ configurations := config.NewConfigManager(&config.ConfigOptions{Config: project.
 mux := server.InitMuxWithRoutes(routes.NewRouter())
 log.Fatal(http.ListenAndServe(":"+configurations.ProjectConfig.Server.Port, mux))
 ```
+
+# Commands
+Tasks are in the `justfile` ([just](https://github.com/casey/just)), with Linux and Windows variants: `just build`, `just run`, `just air`, `just tidy`, `just clean`. `just air` uses `.air.toml` on Linux and `.air.windows.toml` on Windows.
 
 # Database
 The database is off by default. To use it set `feature.Database: true` in `features/features.go` and fill the `DB_*` variables in `.env` (see `.env.example`). To use MySQL, replace `postgres.FromEnv` with `mysql.FromEnv` in `project/project.go`.

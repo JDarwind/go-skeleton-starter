@@ -5,16 +5,15 @@ import (
 	"net/http"
 
 	"github.com/JDarwind/go-framework/network/httpkit"
-	"github.com/JDarwind/go-skeleton-starter/internals/middlewares"
 	"github.com/JDarwind/go-skeleton-starter/internals/requests"
 )
 
 func helloWorld(w http.ResponseWriter, r *http.Request) {
-	data, errors := httpkit.ValidateRequest(r, &requests.HelloRequest{})
-	if errors != nil {
+	data, problem := httpkit.ValidateRequest(r, &requests.HelloRequest{})
+	if problem != nil {
 		httpkit.NewResponse(w, r).
 			Status(http.StatusUnprocessableEntity).
-			Error(errors)
+			Error(problem)
 		return
 	}
 
@@ -25,14 +24,11 @@ func helloWorld(w http.ResponseWriter, r *http.Request) {
 	httpkit.NewResponse(w, r).Success(ret)
 }
 
+// NewRouter declares the routes. Wrap mux with httpkit.Chain to add middlewares;
+// request ID and request log are already applied by server.InitMuxWithRoutes.
 func NewRouter() http.Handler {
 	mux := http.NewServeMux()
-	mux.HandleFunc("/hello-world/", helloWorld)
+	mux.HandleFunc("GET /hello-world/", helloWorld)
 
-	chain := httpkit.Chain(
-		mux,
-		middlewares.Logging,
-	)
-
-	return chain
+	return mux
 }

@@ -6,7 +6,7 @@ LICENSE
 tmp/
 docker-compose.yaml
 docker/
-Makefile
+justfile
 README.md
 
 .DS_Store
@@ -17,3 +17,6 @@ README.md
 **/*_test.go
 docs/
 
+
+AGENTS.md
+CLAUDE.md
