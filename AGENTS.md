@@ -6,7 +6,7 @@ Go HTTP application built on [go-framework](https://github.com/JDarwind/go-frame
 
 | Path | Content |
 |---|---|
-| `cmd/api` | HTTP entry point: config, features, router, server |
+| `cmd/api` | HTTP entry point: `framework.New`, routes, `Run`. Never build the server by hand; startup and shutdown code goes in `f.Use` |
 | `cmd/cli` | Command line (cobra), one file per command in `cmd/cli/cmd` |
 | `project/project.go` | All settings, in `project.Config()`; custom values in `ApplicationConfigs` |
 | `features/features.go` | Framework features, only on/off. No settings or start code here |

@@ -61,10 +61,12 @@ The core logic (configuration, HTTP helpers, database drivers) lives in [go-fram
 - `cmd/api`, `cmd/cli`: entry points.
 
 ```go
-configurations := config.NewConfigManager(&config.ConfigOptions{Config: project.Config}).GetConfig()
-mux := server.InitMuxWithRoutes(routes.NewRouter())
-log.Fatal(http.ListenAndServe(":"+configurations.ProjectConfig.Server.Port, mux))
+f := framework.New(project.Config, features.All())
+f.Routes(func() (http.Handler, error) { return routes.NewRouter(), nil })
+log.Fatal(f.Run())
 ```
+
+The framework loads the configuration, starts the features, serves the routes and shuts down cleanly. Add your own startup and shutdown code with `f.Use`, change the web server with `f.ConfigureServer` (see the framework README).
 
 # Commands
 Tasks are in the `justfile` ([just](https://github.com/casey/just)), with Linux and Windows variants: `just build`, `just run`, `just air`, `just tidy`, `just clean`. `just air` uses `.air.toml` on Linux and `.air.windows.toml` on Windows.

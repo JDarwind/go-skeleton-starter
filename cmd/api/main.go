@@ -4,24 +4,17 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/JDarwind/go-framework/config"
-	"github.com/JDarwind/go-framework/feature"
-	"github.com/JDarwind/go-framework/server"
+	"github.com/JDarwind/go-framework/framework"
 	"github.com/JDarwind/go-skeleton-starter/features"
 	"github.com/JDarwind/go-skeleton-starter/internals/routes"
 	"github.com/JDarwind/go-skeleton-starter/project"
 )
 
 func main() {
-	configurations := config.NewConfigManager(&config.ConfigOptions{Config: project.Config}).GetConfig()
+	f := framework.New(project.Config, features.All())
+	f.Routes(func() (http.Handler, error) { return routes.NewRouter(), nil })
 
-	if err := feature.Start(configurations, features.All()); err != nil {
-		log.Fatal(err)
-	}
-
-	mux := server.InitMuxWithRoutes(routes.NewRouter())
-
-	if err := http.ListenAndServe(":"+configurations.ProjectConfig.Server.Port, mux); err != nil {
+	if err := f.Run(); err != nil {
 		log.Fatal(err)
 	}
 }

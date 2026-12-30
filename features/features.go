@@ -7,6 +7,7 @@ import "github.com/JDarwind/go-framework/feature"
 // All only switches features on or off; their settings are in project.Config.
 func All() feature.Flags {
 	return feature.Flags{
+		feature.WebAPI:   true,
 		feature.Database: false,
 		// Runs only when Database is on.
 		feature.Migration: true,
