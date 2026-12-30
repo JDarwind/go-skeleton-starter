@@ -4,7 +4,9 @@ import (
 	"github.com/JDarwind/go-framework/config"
 	"github.com/JDarwind/go-framework/database"
 	"github.com/JDarwind/go-framework/database_drivers/postgres"
+	"github.com/JDarwind/go-framework/migration"
 	"github.com/JDarwind/go-framework/types"
+	"github.com/JDarwind/go-skeleton-starter/migrations"
 )
 
 // Config overrides the framework's server settings and adds the application's own values.
@@ -21,6 +23,8 @@ func Config() *types.Config {
 		Databases: map[string]database.Connector{
 			"default": postgres.FromEnv,
 		},
+		// Used by feature.Migration. Set Connection to migrate another entry of Databases.
+		Migrations:         migration.Config{Source: migrations.FS},
 		ApplicationConfigs: nil, // your custom values, e.g. a struct of your own
 	}
 }

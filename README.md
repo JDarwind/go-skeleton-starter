@@ -71,3 +71,13 @@ Tasks are in the `justfile` ([just](https://github.com/casey/just)), with Linux 
 
 # Database
 The database is off by default. To use it set `feature.Database: true` in `features/features.go` and fill the `DB_*` variables in `.env` (see `.env.example`). To use MySQL, replace `postgres.FromEnv` with `mysql.FromEnv` in `project/project.go`.
+
+# Migrations
+With the database on, startup creates the database named in `DB_DATABASE` if it is missing and applies the pending files of `migrations/` (see `migrations/README.md`). A failed migration stops the startup. The user needs the right to create databases only when the database is missing (in the compose file the MySQL `app_user` can only use `my_database`).
+
+To migrate another connection, or to turn migrations off (`feature.Migration: false`):
+
+```go
+Databases:  map[string]database.Connector{"default": postgres.FromEnv, "legacy": mysql.FromEnv},
+Migrations: migration.Config{Connection: "legacy", Source: migrations.FS},
+```

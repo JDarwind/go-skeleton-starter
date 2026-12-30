@@ -8,7 +8,7 @@ tmp_dir = "tmp"
   poll = true
   poll_interval = 500
 
-  include_ext = ["go", "yaml", "yml", "env", "toml"]
+  include_ext = ["go", "yaml", "yml", "env", "toml", "sql"]
   exclude_dir = ["tmp", "bin", ".git", "docker"]
   stop_on_error = true
 

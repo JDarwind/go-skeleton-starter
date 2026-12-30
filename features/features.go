@@ -8,5 +8,7 @@ import "github.com/JDarwind/go-framework/feature"
 func All() feature.Flags {
 	return feature.Flags{
 		feature.Database: false,
+		// Runs only when Database is on.
+		feature.Migration: true,
 	}
 }

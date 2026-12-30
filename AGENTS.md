@@ -10,6 +10,7 @@ Go HTTP application built on [go-framework](https://github.com/JDarwind/go-frame
 | `cmd/cli` | Command line (cobra), one file per command in `cmd/cli/cmd` |
 | `project/project.go` | All settings, in `project.Config()`; custom values in `ApplicationConfigs` |
 | `features/features.go` | Framework features, only on/off. No settings or start code here |
+| `migrations` | golang-migrate SQL files, applied at startup |
 | `internals/routes` | Routes and handlers, registered in `NewRouter()` |
 | `internals/requests` | One struct per request, with `json`, `query` and `validate` tags |
 | `internals/middlewares` | Application middlewares (`func(http.Handler) http.Handler`), applied with `httpkit.Chain`. Create it when needed |
@@ -48,6 +49,7 @@ Register routes with the method: `mux.HandleFunc("GET /users/{id}", handler)`.
 
 - Read the environment with `config.GetEnv(name, default)`, only in `project/`. Add new variables to `.env.example`.
 - Database: turn `feature.Database` on; connections are declared in `project.Config().Databases`.
+- Migrations: `feature.Migration` (on, runs only with the database) creates the database if missing and applies `migrations/`. It uses the `default` connection unless `Migrations.Connection` says otherwise.
 
 ## Commands
 
